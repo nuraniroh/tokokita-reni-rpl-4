@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TokoKita — Belanja Praktis</title>
+<style>
+:root{--green:#176b50;--green2:#e9f5ef;--ink:#18231f;--muted:#6b7771;--line:#e7ece8;--cream:#fbfcfa;--orange:#f4a340}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif}
+button,input,textarea,select{font:inherit}button{cursor:pointer}.top{background:#123f32;color:#eaf5ef;text-align:center;padding:9px 14px;font-size:12px;letter-spacing:.2px}
+header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10}.nav{max-width:1160px;margin:auto;padding:15px 22px;display:flex;align-items:center;gap:22px}
+.logo{font-size:24px;font-weight:850;color:var(--green);letter-spacing:-1px;white-space:nowrap}.logo span{color:#efa33d}
+.search{flex:1;position:relative}.search input{width:100%;border:1px solid var(--line);border-radius:12px;padding:12px 14px 12px 42px;background:#f8faf8;outline:none}.search:before{content:"⌕";position:absolute;left:15px;top:5px;font-size:27px;color:#819088}
+.navbtn{border:0;background:white;color:var(--ink);font-weight:650;padding:10px 12px;border-radius:10px}.cartbtn{background:var(--green);color:#fff;border:0;border-radius:11px;padding:11px 15px;font-weight:700}.count{background:#fff;color:var(--green);border-radius:20px;padding:2px 7px;margin-left:5px}
+main{max-width:1160px;margin:26px auto;padding:0 22px}.hero{border-radius:22px;background:linear-gradient(115deg,#123f32,#247b5b);color:white;padding:42px 44px;display:grid;grid-template-columns:1.2fr .8fr;align-items:center;overflow:hidden;min-height:250px}
+.eyebrow{font-size:12px;letter-spacing:1.5px;text-transform:uppercase;color:#b9e3ce;font-weight:800}.hero h1{font-size:clamp(30px,4vw,46px);line-height:1.08;margin:12px 0}.hero p{color:#d6e9df;max-width:500px;line-height:1.6;margin:0 0 22px}.hero button{background:#f5b34e;border:0;padding:12px 18px;border-radius:10px;font-weight:800;color:#25352d}.hero-art{font-size:110px;text-align:center;filter:drop-shadow(0 12px 12px #0a302455)}
+.sectionhead{display:flex;justify-content:space-between;align-items:end;margin:32px 0 16px;gap:10px}.sectionhead h2{margin:0;font-size:23px}.sectionhead p{margin:5px 0 0;color:var(--muted);font-size:13px}
+.categories{display:flex;gap:9px;flex-wrap:wrap}.chip{border:1px solid var(--line);background:#fff;padding:9px 14px;border-radius:30px;color:#4b5a52;font-size:13px}.chip.active{background:var(--green);color:#fff;border-color:var(--green)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}.product{background:white;border:1px solid var(--line);border-radius:16px;overflow:hidden;transition:.2s}.product:hover{transform:translateY(-3px);box-shadow:0 10px 25px #1b493010}.photo{height:165px;display:grid;place-items:center;font-size:68px;background:linear-gradient(135deg,#f1f6f1,#e6f0e8)}.pbody{padding:14px}.tag{font-size:10px;color:var(--green);font-weight:800;text-transform:uppercase;letter-spacing:.6px}.product h3{font-size:15px;margin:6px 0}.desc{font-size:12px;color:var(--muted);min-height:32px;line-height:1.4}.price{font-weight:850;margin:12px 0 10px}.add{width:100%;border:1px solid #b9d8c8;background:#f2faf5;color:var(--green);border-radius:9px;padding:10px;font-weight:750}.add:hover{background:var(--green);color:white}
+.panel{background:#fff;border:1px solid var(--line);border-radius:17px;padding:20px;margin-top:28px}.panelhead{display:flex;justify-content:space-between;align-items:center;gap:10px}.panel h2{font-size:20px;margin:0}.sub{color:var(--muted);font-size:13px;margin:5px 0 16px}.orders{display:grid;gap:10px}.order{display:flex;justify-content:space-between;gap:12px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:13px}.order strong{font-size:13px}.order small{display:block;color:var(--muted);margin-top:4px}.status{font-size:11px;font-weight:750;background:#fff4df;color:#9b6417;padding:6px 9px;border-radius:20px;white-space:nowrap}.status.done{background:#e9f5ef;color:var(--green)}
+footer{margin-top:40px;background:#123f32;color:#d9e9e1;padding:30px 22px}.foot{max-width:1160px;margin:auto;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}.foot strong{font-size:20px;color:white}.foot small{color:#b6cfc2;line-height:1.7}
+.overlay{display:none;position:fixed;inset:0;background:#0c1d16a8;z-index:30;align-items:center;justify-content:center;padding:15px}.overlay.show{display:flex}.modal{background:#fff;width:min(560px,100%);max-height:90vh;overflow:auto;border-radius:18px;padding:22px}.modalhead{display:flex;justify-content:space-between;align-items:center}.modalhead h2{margin:0}.close{border:0;background:#f1f4f1;border-radius:9px;padding:7px 11px}.cartline{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);gap:10px}.qty button{border:1px solid var(--line);background:#fff;border-radius:7px;padding:4px 9px}.total{display:flex;justify-content:space-between;font-weight:850;padding:16px 0}.primary{width:100%;border:0;border-radius:10px;background:var(--green);color:white;padding:13px;font-weight:800}.field{margin:12px 0}.field label{display:block;font-size:12px;font-weight:750;margin-bottom:6px}.field input,.field textarea,.field select{width:100%;border:1px solid #dce5de;border-radius:9px;padding:11px;outline-color:var(--green)}.field textarea{min-height:75px;resize:vertical}.empty{text-align:center;color:var(--muted);padding:25px 5px}
+.adminbtn{border:1px solid #dce8e0;background:#fff;color:var(--green);padding:9px 12px;border-radius:9px;font-weight:700;font-size:12px}
+@media(max-width:850px){.grid{grid-template-columns:repeat(2,1fr)}.hero{grid-template-columns:1fr .45fr;padding:30px}.hero-art{font-size:75px}.nav{gap:10px}.navbtn{display:none}}
+@media(max-width:520px){main{padding:0 14px;margin-top:16px}.nav{padding:12px 14px;flex-wrap:wrap}.logo{font-size:21px}.search{order:3;flex-basis:100%}.hero{padding:27px 22px;grid-template-columns:1fr}.hero-art{display:none}.hero h1{font-size:32px}.grid{gap:10px}.photo{height:125px;font-size:53px}.pbody{padding:11px}.product h3{font-size:13px}.desc{font-size:11px}.sectionhead{align-items:start;flex-direction:column}.order{align-items:flex-start}.panel{padding:15px}}
+</style>
+</head>
+<body>
+<div class="top">Belanja praktis untuk kebutuhanmu • TokoKita siap melayani Senin–Sabtu, 08.00–17.00 WIB</div>
+<header><div class="nav">
+  <div class="logo">Toko<span>Kita.</span></div>
+  <div class="search"><input id="search" placeholder="Cari produk yang kamu butuhkan..." oninput="renderProducts()"></div>
+  <button class="navbtn" onclick="document.getElementById('ordersSection').scrollIntoView({behavior:'smooth'})">Pesanan</button>
+  <button class="cartbtn" onclick="openCart()">🛒 Keranjang <span class="count" id="cartCount">0</span></button>
+</div></header>
+<main>
+<section class="hero">
+ <div><div class="eyebrow">Selamat datang di TokoKita</div><h1>Temukan kebutuhanmu, cukup dari rumah.</h1><p>Beragam aksesori, perlengkapan harian, dan kebutuhan rumah dalam satu tempat. Pilih produk favoritmu dan pesan dengan mudah.</p><button onclick="document.getElementById('catalog').scrollIntoView({behavior:'smooth'})">Mulai Belanja →</button></div>
+ <div class="hero-art">🛍️</div>
+</section>
+<div class="sectionhead" id="catalog"><div><h2>Belanja berdasarkan kategori</h2><p>Pilih kategori untuk menemukan produk.</p></div></div>
+<div class="categories" id="categories">
+ <button class="chip active" onclick="setCategory('Semua',this)">Semua</button>
+ <button class="chip" onclick="setCategory('Aksesori',this)">✨ Aksesori</button>
+ <button class="chip" onclick="setCategory('Perlengkapan harian',this)">🎒 Perlengkapan harian</button>
+ <button class="chip" onclick="setCategory('Perlengkapan rumah',this)">🏡 Perlengkapan rumah</button>
+</div>
+<div class="sectionhead"><div><h2>Produk pilihan</h2><p>Produk tersedia untuk dipesan.</p></div><span id="productTotal" style="font-size:12px;color:#748078"></span></div>
+<div class="grid" id="products"></div>
+<section class="panel" id="ordersSection">
+ <div class="panelhead"><h2>Pesanan pelanggan</h2><button class="adminbtn" onclick="toggleAdmin()">Lihat semua pesanan</button></div>
+ <p class="sub">Contoh pesanan yang sudah masuk ke TokoKita.</p>
+ <div class="orders" id="orders"></div>
+ <div id="adminArea" style="display:none;margin-top:18px">
+  <div class="panelhead"><h2>Dashboard pesanan</h2><span style="font-size:12px;color:#748078">Mode demo admin</span></div>
+  <p class="sub">Ubah status pesanan melalui pilihan di bawah. Data pesanan baru tersimpan di browser ini.</p>
+  <div id="allOrders" class="orders"></div>
+ </div>
+</section>
+</main>
+<footer><div class="foot"><div><strong>TokoKita.</strong><br><small>Toko online praktis untuk kebutuhan sehari-hari.</small></div><div><b>Informasi toko</b><br><small>Majenang, Kabupaten Cilacap, Jawa Tengah<br>Senin–Sabtu • 08.00–17.00 WIB<br>WhatsApp: +62 881-0222-94526</small></div><div><small>© 2026 TokoKita. Belanja mudah, hidup lebih praktis.</small></div></div></footer>
+
+<div class="overlay" id="cartModal"><div class="modal">
+ <div class="modalhead"><h2>Keranjang belanja</h2><button class="close" onclick="closeModal('cartModal')">✕</button></div>
+ <div id="cartItems"></div><div class="total"><span>Total belanja</span><span id="cartTotal">Rp0</span></div>
+ <button class="primary" onclick="showCheckout()">Lanjut ke pemesanan</button>
+</div></div>
+<div class="overlay" id="checkoutModal"><div class="modal">
+ <div class="modalhead"><h2>Data pemesanan</h2><button class="close" onclick="closeModal('checkoutModal')">✕</button></div>
+ <p class="sub">Isi data berikut agar pesanan dapat diproses oleh admin.</p>
+ <form id="checkoutForm" onsubmit="submitOrder(event)">
+  <div class="field"><label>Nama lengkap</label><input id="custName" required placeholder="Masukkan nama kamu"></div>
+  <div class="field"><label>Nomor WhatsApp</label><input id="custPhone" required inputmode="tel" placeholder="08xxxxxxxxxx"></div>
+  <div class="field"><label>Alamat lengkap</label><textarea id="custAddress" required placeholder="Nama jalan, desa/kelurahan, kecamatan..."></textarea></div>
+  <div class="field"><label>Metode pembayaran</label><select id="payment"><option>Bayar saat pesanan dikonfirmasi</option><option>Transfer (konfirmasi dengan admin)</option><option>COD (jika tersedia)</option></select></div>
+  <div class="field"><label>Catatan (opsional)</label><input id="note" placeholder="Catatan untuk penjual"></div>
+  <div class="total"><span>Total pembayaran</span><span id="checkoutTotal">Rp0</span></div>
+  <button class="primary" type="submit">Kirim pesanan</button>
+ </form>
+</div></div>
+<div class="overlay" id="successModal"><div class="modal" style="text-align:center">
+ <div style="font-size:48px">🎉</div><h2>Pesanan berhasil dibuat!</h2><p id="successText" class="sub"></p><p style="font-size:13px;color:#68766e">Admin akan menghubungi kamu untuk konfirmasi pesanan.</p><button class="primary" onclick="closeModal('successModal');document.getElementById('ordersSection').scrollIntoView({behavior:'smooth'})">Lihat pesanan</button>
+</div></div>
+<script>
+const products=[
+{id:1,name:"Gantungan Kunci Lucu",cat:"Aksesori",price:12000,stock:18,emoji:"🔑",desc:"Aksesori sederhana untuk kunci atau tas."},
+{id:2,name:"Tempat Kartu Minimalis",cat:"Aksesori",price:25000,stock:12,emoji:"💳",desc:"Tempat kartu praktis untuk dibawa."},
+{id:3,name:"Aksesori Rambut",cat:"Aksesori",price:15000,stock:20,emoji:"🎀",desc:"Pelengkap penampilan untuk sehari-hari."},
+{id:4,name:"Botol Minum",cat:"Perlengkapan harian",price:28000,stock:15,emoji:"🥤",desc:"Botol minum praktis untuk aktivitas."},
+{id:5,name:"Pouch Serbaguna",cat:"Perlengkapan harian",price:22000,stock:10,emoji:"👝",desc:"Menyimpan barang kecil agar lebih rapi."},
+{id:6,name:"Paket Alat Tulis",cat:"Perlengkapan harian",price:18000,stock:25,emoji:"✏️",desc:"Perlengkapan sederhana untuk belajar."},
+{id:7,name:"Kotak Penyimpanan",cat:"Perlengkapan rumah",price:35000,stock:9,emoji:"🧺",desc:"Membantu menyimpan barang agar tertata."},
+{id:8,name:"Organizer Meja",cat:"Perlengkapan rumah",price:42000,stock:8,emoji:"🗂️",desc:"Menjaga meja tetap rapi dan teratur."}
+];
+const money=n=>"Rp"+Number(n).toLocaleString("id-ID");
+let cart={},category="Semua";
+const seed=[
+{id:"TK-001",name:"Alya",items:"Botol Minum × 1",total:28000,status:"Diproses",date:"14 Des 2026"},
+{id:"TK-002",name:"Dinda",items:"Pouch Serbaguna × 1, Aksesori Rambut × 1",total:37000,status:"Menunggu konfirmasi",date:"14 Des 2026"},
+{id:"TK-003",name:"Rizky",items:"Paket Alat Tulis × 2",total:36000,status:"Selesai",date:"13 Des 2026"}
+];
+let orders=JSON.parse(localStorage.getItem("tokokita_orders")||"null")||seed;
+function save(){localStorage.setItem("tokokita_orders",JSON.stringify(orders))}
+function renderProducts(){
+ let q=(document.getElementById("search").value||"").toLowerCase();
+ let list=products.filter(p=>(category==="Semua"||p.cat===category)&&(p.name+" "+p.desc+" "+p.cat).toLowerCase().includes(q));
+ document.getElementById("productTotal").textContent=list.length+" produk";
+ document.getElementById("products").innerHTML=list.map(p=>`<article class="product"><div class="photo">${p.emoji}</div><div class="pbody"><div class="tag">${p.cat}</div><h3>${p.name}</h3><div class="desc">${p.desc}</div><div class="price">${money(p.price)}</div><button class="add" onclick="addCart(${p.id})">+ Tambah ke keranjang</button></div></article>`).join("")||'<div class="empty">Produk tidak ditemukan.</div>';
+}
+function setCategory(c,el){category=c;document.querySelectorAll(".chip").forEach(x=>x.classList.remove("active"));el.classList.add("active");renderProducts()}
+function addCart(id){cart[id]=(cart[id]||0)+1;updateCart();let b=document.getElementById("cartCount");b.animate([{transform:"scale(1.25)"},{transform:"scale(1)"}],{duration:250})}
+function updateCart(){document.getElementById("cartCount").textContent=Object.values(cart).reduce((a,b)=>a+b,0)}
+function cartTotal(){return Object.entries(cart).reduce((s,[id,q])=>s+products.find(p=>p.id==id).price*q,0)}
+function openCart(){renderCart();document.getElementById("cartModal").classList.add("show")}
+function renderCart(){
+ let rows=Object.entries(cart);
+ document.getElementById("cartItems").innerHTML=rows.length?rows.map(([id,q])=>{let p=products.find(x=>x.id==id);return `<div class="cartline"><div><b>${p.emoji} ${p.name}</b><small style="display:block;color:#718078">${money(p.price)} / produk</small></div><div class="qty"><button onclick="changeQty(${id},-1)">−</button> ${q} <button onclick="changeQty(${id},1)">+</button></div><b>${money(p.price*q)}</b></div>`}).join(""):'<div class="empty">Keranjang masih kosong. Yuk, pilih produk dulu!</div>';
+ document.getElementById("cartTotal").textContent=money(cartTotal());
+}
+function changeQty(id,d){cart[id]=(cart[id]||0)+d;if(cart[id]<=0)delete cart[id];updateCart();renderCart()}
+function closeModal(id){document.getElementById(id).classList.remove("show")}
+function showCheckout(){if(!Object.keys(cart).length){alert("Keranjang masih kosong.");return}closeModal("cartModal");document.getElementById("checkoutTotal").textContent=money(cartTotal());document.getElementById("checkoutModal").classList.add("show")}
+function submitOrder(e){
+ e.preventDefault();if(!Object.keys(cart).length)return;
+ let itemNames=Object.entries(cart).map(([id,q])=>products.find(p=>p.id==id).name+" × "+q).join(", ");
+ let order={id:"TK-"+String(Date.now()).slice(-6),name:document.getElementById("custName").value,phone:document.getElementById("custPhone").value,address:document.getElementById("custAddress").value,items:itemNames,total:cartTotal(),status:"Menunggu konfirmasi",date:new Date().toLocaleDateString("id-ID",{day:"2-digit",month:"short",year:"numeric"}),payment:document.getElementById("payment").value,note:document.getElementById("note").value};
+ orders.unshift(order);save();cart={};updateCart();renderOrders();closeModal("checkoutModal");document.getElementById("checkoutForm").reset();document.getElementById("successText").textContent="Nomor pesanan kamu: "+order.id+" • Total "+money(order.total);document.getElementById("successModal").classList.add("show");
+}
+function renderOrders(){
+ let recent=orders.slice(0,3);
+ document.getElementById("orders").innerHTML=recent.map(o=>`<div class="order"><div><strong>${o.id} · ${o.name}</strong><small>${o.items}<br>${o.date} · ${money(o.total)}</small></div><span class="status ${o.status==="Selesai"?"done":""}">${o.status}</span></div>`).join("");
+ document.getElementById("allOrders").innerHTML=orders.map((o,i)=>`<div class="order" style="align-items:flex-start"><div style="min-width:0"><strong>${o.id} · ${o.name}</strong><small>${o.phone||"Contoh pesanan"}<br>${o.items}<br>${o.address||""}<br>${o.date} · ${money(o.total)}</small></div><select aria-label="Status pesanan" onchange="setStatus(${i},this.value)" style="max-width:155px;border:1px solid #dce5de;border-radius:8px;padding:7px"><option ${o.status==="Menunggu konfirmasi"?"selected":""}>Menunggu konfirmasi</option><option ${o.status==="Diproses"?"selected":""}>Diproses</option><option ${o.status==="Dikirim"?"selected":""}>Dikirim</option><option ${o.status==="Selesai"?"selected":""}>Selesai</option></select></div>`).join("");
+}
+function toggleAdmin(){let a=document.getElementById("adminArea");a.style.display=a.style.display==="none"?"block":"none";renderOrders()}
+function setStatus(i,s){orders[i].status=s;save();renderOrders()}
+renderProducts();renderOrders();updateCart();
+</script>
+</body></html>
